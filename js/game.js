@@ -721,7 +721,10 @@
     heartBurst(W / 2, H / 2, 10);
   }
 
+  // "Xem lại": nhớ mật khẩu đúng 1 lần cho lần tải kế tiếp, để không phải nhập lại
+  let unlockedPw = null;
   $("#replay").addEventListener("click", () => {
+    try { if (unlockedPw) sessionStorage.setItem("gift-replay", unlockedPw); } catch (e) {}
     location.href = location.pathname;
   });
 
@@ -747,7 +750,7 @@
         err.textContent = "Đang mở...";
         try {
           const cfg = await window.GiftLock.open(pw);
-          try { sessionStorage.setItem("gift-pw", pw); } catch (e) {}
+          unlockedPw = pw;
           lock.classList.add("hidden");
           if (!silent) A.fx.sparkle();
           resolve(cfg);
@@ -776,7 +779,11 @@
       });
 
       let saved = null;
-      try { saved = sessionStorage.getItem("gift-pw"); } catch (e) {}
+      try {
+        saved = sessionStorage.getItem("gift-replay"); // chỉ có khi vừa bấm "Xem lại"
+        sessionStorage.removeItem("gift-replay");
+        sessionStorage.removeItem("gift-pw"); // dọn dữ liệu của bản cũ
+      } catch (e) {}
       const auto = AUTO && params.get("pw");
       if (auto || saved) attempt(auto || saved, true);
       else {
