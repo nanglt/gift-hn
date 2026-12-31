@@ -71,23 +71,23 @@ window.Sprites = (() => {
     ".kggggggygk.",
     ".kggggggggk.",
     ".kgsggggggk.",
-    ".kssssssggk.",
-    ".ksksskssgk.",
-    ".ksksskssgk.",
-    ".krssssrsgk.",
-    "..kssksssggk",
-    "...kkkkkkggk",
+    ".kgsssssggk.",
+    ".kgksskssgk.",
+    ".kgksskssgk.",
+    ".kgrsssrsgk.",
+    "..kssksssgk.",
+    "...kkkkkkgk.",
   ];
-  const GIRL_HEAD_BLINK = GIRL_HEAD.map((r, i) => (i === 6 ? ".ksssssssgk." : r));
-  // Áo khoác dài + khăn quàng + quần tất + bốt
+  const GIRL_HEAD_BLINK = GIRL_HEAD.map((r, i) => (i === 6 ? ".kgssssssgk." : r));
+  // Dáng mảnh: áo khoác dài, khăn quàng, quần tất, bốt; tóc dài buông sau lưng
   const GIRL_BODY = [
-    ".kmmmmmmmmk.",
-    ".kOmmooooOk.",
-    ".kOMMoyooOk.",
-    ".ksoooooosk.",
-    ".kOoooyooOk.",
-    ".kkkkkkkkkk.",
-    "...kpk.kpk..",
+    "..kmmmmmmkgk",
+    "..kmmoooOkgk",
+    "..kMMoooOkk.",
+    "..ksoooOsk..",
+    "..koooooOk..",
+    "..kkkkkkkk..",
+    "...kpkkpk...",
     "..knnkknnk..",
   ];
 
