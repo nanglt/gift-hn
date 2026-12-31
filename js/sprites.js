@@ -13,8 +13,11 @@ window.Sprites = (() => {
     C: "#b52d45",
     g: "#6b3a24", // girl hair
     G: "#8c5233",
-    d: "#5ed492", // dress (xanh lá)
-    D: "#36a865",
+    o: "#4cc283", // girl coat (xanh lá)
+    O: "#2f9a5e",
+    m: "#ff8fb6", // girl scarf (hồng)
+    M: "#e0558a",
+    n: "#7a4a2a", // boots
     w: "#ffffff",
     W: "#e9dcc9",
     y: "#ffd84a",
@@ -56,8 +59,8 @@ window.Sprites = (() => {
     "..kcccccck..",
   ];
   const BOY_HEAD_BLINK = BOY_HEAD.map((r, i) => (i === 6 ? ".khsssssssk." : r));
-  const BOY_BODY = [".kbBbbbbbBk.", ".kbBbbbbbBk.", ".ksbbbbbbsk.", "..kppppppk.."];
-  const BOY_GIVE = [".kbBbbbbbBkkk.", ".kbBbbbbbbbbsk", ".ksbbbbbbbkkk.", "..kppppppk.."];
+  const BOY_BODY = [".kbBbbbbbBk.", ".kbBbbbbbBk.", ".ksbbbbbbsk.", "..kbbbbbbk..", "..kppppppk..", "..kppppppk.."];
+  const BOY_GIVE = [".kbBbbbbbBkkk.", ".kbBbbbbbbbbsk", ".ksbbbbbbbkkk.", "..kbbbbbbk..", "..kppppppk..", "..kppppppk.."];
   const LEGS_A = ["..kppkkppk..", "..kkk..kkk.."];
   const LEGS_B = [".kppk..kppk.", ".kkk....kkk."];
 
@@ -76,15 +79,16 @@ window.Sprites = (() => {
     "...kkkkkkggk",
   ];
   const GIRL_HEAD_BLINK = GIRL_HEAD.map((r, i) => (i === 6 ? ".ksssssssgk." : r));
+  // Áo khoác dài + khăn quàng + quần tất + bốt
   const GIRL_BODY = [
-    "..kddddddkgk",
-    ".kddDddddkgk",
-    ".ksddddddskk",
-    ".kddddddddk.",
-    "kddddddddddk",
+    ".kmmmmmmmmk.",
+    ".kOmmooooOk.",
+    ".kOMMoyooOk.",
+    ".ksoooooosk.",
+    ".kOoooyooOk.",
     ".kkkkkkkkkk.",
-    "...ksk.ksk..",
-    "...kkk.kkk..",
+    "...kpk.kpk..",
+    "..knnkknnk..",
   ];
 
   const sprites = {

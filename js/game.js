@@ -534,7 +534,7 @@
     boy.pose = "give";
     letter.visible = true;
     const from = { x: Math.round(boy.x) + 11, y: boyTop() + 10 };
-    const to = { x: girl.x - 4, y: girlTop() + 10 };
+    const to = { x: girl.x - 4, y: girlTop() + 11 };
     letter.x = from.x; letter.y = from.y;
     A.fx.sparkle();
     await wait(700);
