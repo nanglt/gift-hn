@@ -185,6 +185,7 @@ html, body {
   box-shadow: 0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink), -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink);
 }
 #dialog[data-who="boy"] .name { background: #4a7bd8; }
+#dialog[data-who="girl"] .name { background: #2f9e5f; }
 #dialog .text {
   font-size: clamp(24px, 5.4vw, 30px);
   line-height: 1.15;

@@ -13,8 +13,8 @@ window.Sprites = (() => {
     C: "#b52d45",
     g: "#6b3a24", // girl hair
     G: "#8c5233",
-    d: "#ff7aa8", // dress
-    D: "#e0558a",
+    d: "#5ed492", // dress (xanh lá)
+    D: "#36a865",
     w: "#ffffff",
     W: "#e9dcc9",
     y: "#ffd84a",
