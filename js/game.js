@@ -46,16 +46,18 @@
   const letter = { visible: false, x: 0, y: 0 };
   let speaker = null;
 
-  const boyTarget = () => girl.x - 15;
-  const boyTop = () => groundY - S.boyStand.height;
-  const girlTop = () => groundY - S.girlStand.height;
+  // Nền vẽ ở độ phân giải W x H; nhân vật vẽ chi tiết gấp HD lần (canvas thật = W*HD x H*HD)
+  const HD = 2;
+  const boyTarget = () => girl.x - 14;
+  const boyTop = () => groundY - S.boyStand.height / HD;
+  const girlTop = () => groundY - S.girlStand.height / HD;
 
   function resize() {
     const vw = window.innerWidth, vh = window.innerHeight;
-    SCALE = Math.max(2, Math.floor(vh > vw ? vw / 95 : vh / 115));
+    SCALE = Math.max(2, Math.floor(vh > vw ? vw / 72 : vh / 90));
     W = Math.ceil(vw / SCALE);
     H = Math.ceil(vh / SCALE);
-    cvs.width = W; cvs.height = H;
+    cvs.width = W * HD; cvs.height = H * HD;
     cvs.style.width = W * SCALE + "px";
     cvs.style.height = H * SCALE + "px";
     ctx.imageSmoothingEnabled = false;
@@ -339,7 +341,15 @@
     ctx.drawImage(sprite, Math.round(cx - sprite.width / 2), top - sprite.height - 2 - bounce);
   }
 
+  // vẽ sprite nhân vật ở độ phân giải cao; (wx, wy) theo toạ độ nền
+  function drawHD(sprite, wx, wy) {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.drawImage(sprite, Math.round(wx * HD), Math.round(wy * HD));
+    ctx.setTransform(HD, 0, 0, HD, 0, 0);
+  }
+
   function draw() {
+    ctx.setTransform(HD, 0, 0, HD, 0, 0);
     ctx.drawImage(skyLayer, 0, 0);
 
     for (const s of stars) {
@@ -391,12 +401,12 @@
       ctx.fillRect(Math.round(f.x + Math.sin(time * 0.7 + f.p) * 6), Math.round(f.y + Math.cos(time * 0.9 + f.p) * 3), 1, 1);
     }
 
-    const talkBob = (ch) => (speaker === ch && Math.floor(time * 7) % 2 ? -1 : 0);
+    const talkBob = (ch) => (speaker === ch && Math.floor(time * 7) % 2 ? -0.5 : 0);
 
     // girl
     const gs = girl.blink > 0 ? S.girlBlink : S.girlStand;
     const gy = girlTop() + talkBob(girl);
-    ctx.drawImage(gs, girl.x, gy);
+    drawHD(gs, girl.x, gy);
     drawEmote(girl.emote, girl.x + 6, girlTop());
 
     // boy
@@ -405,8 +415,8 @@
       if (boy.pose === "give") bs = S.boyGive;
       else if (boy.walking) bs = boy.step ? S.boyStep : S.boyStand;
       else if (boy.blink > 0) bs = S.boyBlink;
-      const bob = boy.walking && !boy.step ? -1 : 0;
-      ctx.drawImage(bs, Math.round(boy.x), boyTop() + bob + talkBob(boy));
+      const bob = boy.walking && !boy.step ? -0.5 : 0;
+      drawHD(bs, boy.x, boyTop() + bob + talkBob(boy));
       drawEmote(boy.emote, Math.round(boy.x) + 6, boyTop());
     }
 
@@ -533,8 +543,8 @@
     // give the letter
     boy.pose = "give";
     letter.visible = true;
-    const from = { x: Math.round(boy.x) + 11, y: boyTop() + 11 };
-    const to = { x: girl.x - 4, y: girlTop() + 11 };
+    const from = { x: Math.round(boy.x) + 9, y: Math.round(boyTop()) + 11 };
+    const to = { x: girl.x - 4, y: Math.round(girlTop()) + 9 };
     letter.x = from.x; letter.y = from.y;
     A.fx.sparkle();
     await wait(700);
