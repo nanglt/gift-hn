@@ -18,6 +18,8 @@ window.Sprites = (() => {
     m: "#ff8fb6", // girl scarf (hồng)
     M: "#e0558a",
     n: "#7a4a2a", // boots
+    f: "#3b3f6b", // boy glasses frame
+    L: "#d6ecff", // glasses lens
     w: "#ffffff",
     W: "#e9dcc9",
     y: "#ffd84a",
@@ -50,15 +52,15 @@ window.Sprites = (() => {
     ".khhHhhhhhk.",
     ".khhhhhhhhk.",
     ".khhhhhshhk.",
-    ".khhssssssk.",
-    ".khsskssksk.",
-    ".khsskssksk.",
-    ".khsrssssrk.",
+    ".khhfffffsk.",
+    ".khfLkfLkfk.",
+    ".khfLkfLkfk.",
+    ".khrffsffrk.",
     "..ksssskssk.",
     "...kkkkkkk..",
     "..kcccccck..",
   ];
-  const BOY_HEAD_BLINK = BOY_HEAD.map((r, i) => (i === 6 ? ".khsssssssk." : r));
+  const BOY_HEAD_BLINK = BOY_HEAD.map((r, i) => (i === 6 ? ".khfLLfLLfk." : r));
   const BOY_BODY = [".kbBbbbbbBk.", ".kbBbbbbbBk.", ".ksbbbbbbsk.", "..kbbbbbbk..", "..kppppppk..", "..kppppppk.."];
   const BOY_GIVE = [".kbBbbbbbBkkk.", ".kbBbbbbbbbbsk", ".ksbbbbbbbkkk.", "..kbbbbbbk..", "..kppppppk..", "..kppppppk.."];
   const LEGS_A = ["..kppkkppk..", "..kkk..kkk.."];
