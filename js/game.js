@@ -1,5 +1,5 @@
 (() => {
-  const CFG = window.GIFT_CONFIG;
+  let CFG = null; // được giải mã từ js/secret.js sau khi nhập đúng mật khẩu
   const S = window.Sprites;
   const A = window.Audio8;
   const params = new URLSearchParams(location.search);
@@ -724,7 +724,62 @@
   if (AUTO) setTimeout(() => frame(performance.now()), 0);
   else requestAnimationFrame(frame);
 
-  const go = () => {
+  // ------------------------------------------------------------------- lock
+  function showLock() {
+    return new Promise((resolve) => {
+      const lock = $("#lock"), form = $("#lock-form"), input = $("#lock-input");
+      const btn = $("#lock-btn"), err = $("#lock-error");
+      let busy = false;
+
+      async function attempt(pw, silent) {
+        busy = true;
+        btn.disabled = true;
+        err.textContent = "Đang mở...";
+        try {
+          const cfg = await window.GiftLock.open(pw);
+          try { sessionStorage.setItem("gift-pw", pw); } catch (e) {}
+          lock.classList.add("hidden");
+          if (!silent) A.fx.sparkle();
+          resolve(cfg);
+        } catch (e) {
+          lock.classList.remove("hidden");
+          if (silent) { err.textContent = ""; }
+          else {
+            err.textContent = "Sai mật khẩu rồi, thử lại nhé!";
+            A.fx.error();
+            form.classList.remove("shake");
+            void form.offsetWidth;
+            form.classList.add("shake");
+            input.select();
+          }
+        } finally {
+          busy = false;
+          btn.disabled = false;
+        }
+      }
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        A.init();
+        const pw = input.value.trim();
+        if (pw && !busy) attempt(pw, false);
+      });
+
+      let saved = null;
+      try { saved = sessionStorage.getItem("gift-pw"); } catch (e) {}
+      const auto = AUTO && params.get("pw");
+      if (auto || saved) attempt(auto || saved, true);
+      else {
+        lock.classList.remove("hidden");
+        setTimeout(() => input.focus(), 200);
+      }
+    });
+  }
+
+  const go = async () => {
+    fireworks = { on: true, every: 2.4, t: 1, quiet: true };
+    CFG = await showLock();
+    $("#title").classList.remove("hidden");
     if (SKIP === "letter") {
       fireworks.quiet = true;
       showLetterScreen();

@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0a0820" />
   <title>Happy New Year</title>
   <meta property="og:title" content="Happy New Year 💌" />
-  <meta property="og:description" content="Có một lá thư đang chờ cậu mở..." />
+  <meta property="og:description" content="Có một lá thư đang chờ em mở..." />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 6' shape-rendering='crispEdges'><path fill='%23e8435a' d='M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z'/></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,8 +16,20 @@
 <body>
   <canvas id="game"></canvas>
 
+  <!-- Password lock -->
+  <div id="lock" class="hidden">
+    <form id="lock-form" class="lock-box pixel-box" autocomplete="off">
+      <div class="lock-icon">♥</div>
+      <div class="lock-title">Món quà này có khóa</div>
+      <div class="lock-sub">Nhập mật khẩu để mở nhé</div>
+      <input id="lock-input" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Mật khẩu" />
+      <button id="lock-btn" class="pixel-btn" type="submit">Mở ▶</button>
+      <div id="lock-error"></div>
+    </form>
+  </div>
+
   <!-- Title -->
-  <div id="title" class="overlay">
+  <div id="title" class="overlay hidden">
     <div class="t-small">HAPPY NEW YEAR</div>
     <div class="t-year" id="title-year"></div>
     <div class="t-sub" id="title-sub"></div>
@@ -58,7 +70,8 @@
 
   <button id="mute" class="pixel-btn hidden" aria-label="Bật/tắt nhạc">♪ bật</button>
 
-  <script src="js/config.js"></script>
+  <script src="js/secret.js"></script>
+  <script src="js/lock.js"></script>
   <script src="js/sprites.js"></script>
   <script src="js/audio.js"></script>
   <script src="js/game.js"></script>

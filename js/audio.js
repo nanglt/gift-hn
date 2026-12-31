@@ -125,6 +125,7 @@ window.Audio8 = (() => {
     whoosh() { tone(300, now(), 0.5, { type: "triangle", vol: 0.05, slideTo: 1200 }); },
     boom() { noise(now(), 0.6, 0.35, 3000); },
     paper() { noise(now(), 0.25, 0.15, 6000); },
+    error() { const t = now(); tone(196, t, 0.12, { vol: 0.08 }); tone(147, t + 0.13, 0.22, { vol: 0.08 }); },
     pop() { tone(520, now(), 0.1, { vol: 0.08, slideTo: 1040 }); },
   };
 
